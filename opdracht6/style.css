@@ -1,0 +1,33 @@
+.site {
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas: "header" "main" "left-sidebar" "right-sidebar" "footer";
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #F6F4EF;
+}
+
+header {
+    grid-area: header;  
+    background-color: #DCE8F1;
+}
+
+aside {
+    grid-area: sidebar;
+}
+
+main {
+    grid-area: main;
+}
+
+footer {
+    grid-area: footer;
+}
+
+@media (min-width: 600px){
+    .site{
+        grid-template-columns: minmax(auto, 250px) minmax(250px, 1fr) minmax(auto, 250px);
+        grid-template-rows: "header header header" "left-side-bar main right-sidebar" "footer footer footer";
+
+    }
+}
