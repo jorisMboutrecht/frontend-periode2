@@ -1,33 +1,224 @@
-.site {
-    min-height: 100vh;
-    display: grid;
-    grid-template-areas: "header" "main" "left-sidebar" "right-sidebar" "footer";
-    gap: 1rem;
-    padding: 1rem;
-    background-color: #F6F4EF;
+/* ============================================================
+   OPDRACHT 6 - CSS GRID
+   Uitleg voor een eerstejaars software developer:
+   - Met CSS Grid maken we een pagina-indeling met benoemde
+     "grid areas" (gebieden). Elk gebied krijgt een naam
+     (header, nav, hero, ...). De HTML-elementen verwijzen
+     met grid-area naar die naam.
+   - We gebruiken twee grids:
+       1) body  = de grote pagina-indeling (header, nav, ...)
+       2) main  = het productoverzicht met de kaarten erin
+   - De basisregels gelden voor alle schermen. Daarna passen
+     media queries de indeling aan per schermgrootte.
+   ============================================================ */
+
+/* De universele selector * selecteert ELK element op de pagina. */
+* {
+    /* box-sizing: border-box => breedte/hoogte rekent padding en rand mee.
+       Daardoor wordt een blok niet breder dan je verwacht. */
+    box-sizing: border-box;
+
+    /* Standaard marges en paddings van de browser uitzetten,
+       zodat we zelf controle hebben over de tussenruimte. */
+    margin: 0;
+    padding: 0;
 }
+
+/* ============================================================
+   BODY = HET GROTE GRID (de paginaindeling)
+   ============================================================ */
+body {
+    /* min-height: 100vh => de pagina is minstens zo hoog als het
+       browservenster (vh = viewport height; 1vh = 1% van de hoogte).
+       Zo krijgen de blokken altijd wat hoogte. */
+    min-height: 100vh;
+
+    /* display: grid => van body een CSS Grid-container maken. */
+    display: grid;
+
+    /* grid-template-columns: 1fr => één kolom die alle beschikbare
+       ruimte inneemt (1 fractie, "1fr"). Dit is de basis (mobiel). */
+    grid-template-columns: 1fr;
+
+    /* grid-template-areas => hier teken je de indeling met tekst.
+       Elke regel tussen aanhalingstekens is een rij.
+       De namen moeten overeenkomen met de grid-area van de elementen. */
+    grid-template-areas:
+        "header"
+        "nav"
+        "hero"
+        "categories"
+        "products"
+        "footer";
+
+    /* gap => ruimte tussen de grid-cellen (rijen en kolommen). */
+    gap: 8px;
+
+    /* padding => ruimte tussen de rand van body en het grid. */
+    padding: 8px;
+
+    /* Lettertype en kleuren voor de hele pagina. */
+    font-family: Arial, sans-serif;
+    background-color: #f6f4ef;
+    color: #1b2a41;
+
+    /* Alle tekst gecentreerd en vet (zoals in de wireframe). */
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ============================================================
+   DE BLOKKEN: elk element krijgt een grid-area (de naam uit
+   grid-template-areas) en een tijdelijke achtergrondkleur.
+   ============================================================ */
 
 header {
-    grid-area: header;  
-    background-color: #DCE8F1;
+    grid-area: header;          /* koppelt dit blok aan "header" in het grid */
+    background-color: #dce8f1;  /* tijdelijke kleur zodat je het blok ziet */
+    padding: 8px;
 }
 
-aside {
-    grid-area: sidebar;
+nav {
+    grid-area: nav;
+    background-color: #dce8f1;
+    padding: 8px;
 }
 
-main {
-    grid-area: main;
+/* .hero = de <section class="hero"> (punt = class-selector) */
+.hero {
+    grid-area: hero;
+    background-color: #f8dede;  /* roze voor de banner */
+    padding: 8px;
+}
+
+/* .categories = de <aside class="categories"> */
+.categories {
+    grid-area: categories;
+    background-color: #dce8f1;
+    padding: 8px;
+}
+
+/* ============================================================
+   .products = HET TWEEDE GRID (de productkaarten in <main>)
+   Dit is een grid ín een grid: main zit via grid-area: products
+   in het body-grid en is tegelijk een eigen grid-container voor
+   de artikelkaarten.
+   ============================================================ */
+.products {
+    grid-area: products;                    /* plek in het grote body-grid */
+    background-color: #ffffff;
+    padding: 8px;
+
+    display: grid;                          /* main is een eigen grid-container */
+    grid-template-columns: repeat(1, 1fr);  /* basis: 1 kolom */
+    gap: 8px;                               /* ruimte tussen de kaarten */
+}
+
+/* .main-label = het "<main>"-label boven de kaarten. */
+.main-label {
+    /* grid-column: 1 / -1 => begin bij kolomlijn 1 en eindig bij de
+       laatste kolomlijn (-1). Zo spant het label over ALLE kolommen,
+       hoeveel kolommen er ook zijn. */
+    grid-column: 1 / -1;
+
+    font-size: 1.5rem;          /* 1.5x de normale lettergrootte */
+    padding: 4px;
+}
+
+/* .product-card = elke <article class="product-card"> */
+.product-card {
+    background-color: #dce8f1;
+    padding: 40px 8px;          /* 40px boven/onder, 8px links/rechts */
+    font-weight: normal;
 }
 
 footer {
     grid-area: footer;
+    background-color: #1b2a41;  /* donkerblauw */
+    color: white;               /* witte tekst op donkere achtergrond */
+    padding: 8px;
 }
 
-@media (min-width: 600px){
-    .site{
-        grid-template-columns: minmax(auto, 250px) minmax(250px, 1fr) minmax(auto, 250px);
-        grid-template-rows: "header header header" "left-side-bar main right-sidebar" "footer footer footer";
+/* #gray = het element met id="gray" (hekje = id-selector). */
+#gray {
+    color: gray;
+}
 
+/* Deze regel geeft alle semantische blokken ronde hoeken. */
+header, nav, section, aside, main, article, footer {
+    border-radius: 5px;         /* 5px ronde hoeken */
+}
+
+/* ============================================================
+   MEDIA QUERIES = aanpassingen per schermgrootte
+   - max-width: 900px  => geldt voor schermen t/m 900px (tablet en mobiel)
+   - max-width: 600px  => geldt voor schermen t/m 600px (mobiel)
+   - min-width: 901px  => geldt voor schermen vanaf 901px (desktop)
+   De volgorde is belangrijk: de mobiele regels staan na de tabletregels.
+   Een scherm van 500px voldoet aan beide max-width-regels; door de
+   volgorde wint de laatste (mobiel).
+   ============================================================ */
+
+/* Tablet: 601–900px (en kleiner, maar mobiel overschrijft het). */
+@media (max-width: 900px) {
+    body {
+        grid-template-columns: 1fr;
+        /* Zelfde stapelindeling als de basis: alles onder elkaar. */
+        grid-template-areas:
+            "header"
+            "nav"
+            "hero"
+            "categories"
+            "products"
+            "footer";
+    }
+
+    /* repeat(2, 1fr) => 2 kolommen van elk 1 fractie van de ruimte. */
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobiel: t/m 600px. Deze regels staan na tabletregels en winnen dus op mobiel. */
+@media (max-width: 600px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "nav"
+            "hero"
+            "categories"
+            "products"
+            "footer";
+    }
+
+    /* 1 productkolom op mobiel. */
+    .products {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+/* Desktop: vanaf 901px. */
+@media (min-width: 901px) {
+    body {
+        /* 2 kolommen: 280px voor het categorieënpaneel, de rest (1fr)
+           voor de producten. */
+        grid-template-columns: 280px 1fr;
+
+        /* Hier staan categories en products NAAST elkaar:
+             "categories products"
+           Header, nav, hero en footer lopen over beide kolommen
+           (de naam staat dan twee keer achter elkaar). */
+        grid-template-areas:
+            "header header"
+            "nav nav"
+            "hero hero"
+            "categories products"
+            "footer footer";
+    }
+
+    /* Op desktop 2 kolommen: met 4 kaarten wordt dat 2x2. */
+    .products {
+        grid-template-columns: repeat(2, 1fr);
     }
 }

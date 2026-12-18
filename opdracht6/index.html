@@ -1,14 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- ^ Vertelt de browser: dit is een modern HTML5-document. -->
+
+<html lang="nl">
+<!-- ^ Het html-element is de wortel van de pagina.
+     lang="nl" betekent: de inhoud is Nederlands (handig voor screenreaders en zoekmachines). -->
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>opdracht6 deel 1</title>
-    <link rel="stylesheet" href="./style.css">
+  <!-- Alles in <head> is informatie VOOR de browser. Het is niet zichtbaar op de pagina. -->
+
+  <meta charset="UTF-8">
+  <!-- ^ Zorgt dat letters zoals ë, é en € goed worden weergegeven (UTF-8 tekencodering). -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ^ Belangrijk voor mobiel: de pagina gebruikt de echte breedte van het scherm,
+       in plaats van ingezoomd te worden zoals bij een oude desktop-pagina. -->
+
+  <title>Opdracht 6 - CSS Grid</title>
+  <!-- ^ De tekst in het tabblad van de browser. -->
+
+  <link rel="stylesheet" href="./style.css">
+  <!-- ^ Koppelt het CSS-bestand (style.css in dezelfde map) aan deze HTML-pagina. -->
 </head>
+
 <body>
-    <div class="site">
-        <header>&#60;header&#62;</header>
-    </div>
+  <!-- Alles in <body> is wél zichtbaar op de pagina.
+       De losse blokken hieronder zijn de kinderen van het body-grid.
+       Via CSS krijgt elk blok een eigen grid-area. -->
+
+  <header>&lt;header&gt;</header>
+  <!-- ^ <header>: de kop bovenaan de pagina.
+       &lt; en &gt; zijn "HTML-entities": daarmee toon je letterlijke tekens < en >
+       op het scherm, in plaats van ze als HTML-tag te laten werken. -->
+
+  <nav>&lt;nav&gt;</nav>
+  <!-- ^ <nav>: de navigatiebalk met links (het menu). -->
+
+  <section class="hero">&lt;section&gt;<br><p id="gray">Black friday banner</p></section>
+  <!-- ^ <section>: een thematisch blok; hier de "hero" (grote banner).
+       class="hero" is een haakje voor CSS: we stylen dit blok met .hero.
+       <br> is een regeleinde. <p id="gray"> is een paragraaf met id="gray";
+       een id gebruik je in CSS met #gray. -->
+
+  <aside class="categories">&lt;aside&gt;</aside>
+  <!-- ^ <aside>: zij-inhoud naast de hoofdinhoud, hier het categorieënpaneel.
+       class="categories" koppelt het aan de CSS-regel .categories. -->
+
+  <main class="products">
+    <!-- ^ <main>: de belangrijkste inhoud, hier het productoverzicht.
+         class="products" maakt van dit blok een eigen CSS Grid (een grid in een grid). -->
+
+    <p class="main-label">&lt;main&gt;</p>
+    <!-- ^ Het label "<main>". In CSS laten we dit over de volle breedte van het
+         productgrid lopen (grid-column: 1 / -1). -->
+
+    <article class="product-card">&lt;article&gt;<br>product</article>
+    <article class="product-card">&lt;article&gt;<br>product</article>
+    <article class="product-card">&lt;article&gt;<br>product</article>
+    <article class="product-card">&lt;article&gt;<br>product</article>
+    <!-- ^ <article>: een op zichzelf staand stuk inhoud, hier één productkaart.
+         class="product-card" geeft elke kaart dezelfde opmaak.
+         Vier kaarten: op desktop worden dit 2 kolommen x 2 rijen (2x2). -->
+  </main>
+
+  <footer>&lt;footer&gt;</footer>
+  <!-- ^ <footer>: de voettekst onderaan de pagina (contact, copyright, etc.). -->
 </body>
 </html>
